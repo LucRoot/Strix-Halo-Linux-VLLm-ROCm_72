@@ -1,0 +1,182 @@
+Obtaining file:///path/to/vllm-src
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: regex in /path/to/venv/lib/python3.14/site-packages (from vllm==0.22.1rc1.dev322+gc9c1540e6.d20260701.rocm713) (2026.6.28)
+
+[... trimmed: dependency resolution/download noise (~580 lines of pip 'Collecting/Downloading' output omitted; nothing build-relevant in that range ...]
+
+Building wheels for collected packages: vllm
+  Building editable for vllm (pyproject.toml): started
+  Building editable for vllm (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Building editable for vllm (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [156 lines of output]
+      /path/to/venv/lib/python3.14/site-packages/setuptools_scm/_integration/version_inference.py:218: UserWarning: version of None already set
+        warnings.warn(f"version of {self.dist_name} already set")
+      running editable_wheel
+      creating /tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm.egg-info
+      writing /tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm.egg-info/PKG-INFO
+      writing dependency_links to /tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm.egg-info/dependency_links.txt
+      writing entry points to /tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm.egg-info/entry_points.txt
+      writing requirements to /tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm.egg-info/requires.txt
+      writing top-level names to /tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm.egg-info/top_level.txt
+      writing manifest file '/tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm.egg-info/SOURCES.txt'
+      reading manifest template 'MANIFEST.in'
+      adding license file 'LICENSE'
+      writing manifest file '/tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm.egg-info/SOURCES.txt'
+      creating '/tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm-0.22.1rc1.dev322+gc9c1540e6.d20260701.rocm713.dist-info'
+      creating /tmp/pip-ephem-wheel-cache-fasz3sa9/wheels/89/f6/83/1145683394b40d8f89cc7d6aef421641a37dcae14d25439634/tmpjkdrcpvv/.tmp-9lx681n3/vllm-0.22.1rc1.dev322+gc9c1540e6.d20260701.rocm713.dist-info/WHEEL
+      running build_py
+      running build_ext
+      Using MAX_JOBS=16 as the number of jobs.
+      -- The CXX compiler identification is GNU 15.2.0
+      -- Detecting CXX compiler ABI info
+      -- Detecting CXX compiler ABI info - done
+      -- Check for working CXX compiler: /usr/bin/c++ - skipped
+      -- Detecting CXX compile features
+      -- Detecting CXX compile features - done
+      -- Build type: RelWithDebInfo
+      -- Target device: rocm
+      -- Found Python: /path/to/venv/bin/python (found version "3.14.4") found components: Interpreter Development.Module Development.SABIModule
+      -- Found python matching: /path/to/venv/bin/python.
+      Building PyTorch for GPU arch: gfx1151
+      CMake Warning at /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Caffe2/public/LoadHIP.cmake:88 (find_package):
+        No "FindHIP.cmake" found in CMAKE_MODULE_PATH.
+      Call Stack (most recent call first):
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Caffe2/public/LoadHIP.cmake:102 (find_package_and_print_version)
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Caffe2/Caffe2Config.cmake:74 (include)
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Torch/TorchConfig.cmake:62 (find_package)
+        CMakeLists.txt:95 (find_package)
+      
+      
+      CMake Warning (dev) at /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Caffe2/public/LoadHIP.cmake:88 (find_package):
+        FindHIP.cmake must either be part of this project itself, in this case
+        adjust CMAKE_MODULE_PATH so that it points to the correct location inside
+        its source tree.
+      
+        Or it must be installed by a package which has already been found via
+        find_package().  In this case make sure that package has indeed been found
+        and adjust CMAKE_MODULE_PATH to contain the location where that package has
+        installed FindHIP.cmake.  This must be a location provided by that package.
+        This error in general means that the buildsystem of this project is relying
+        on a Find-module without ensuring that it is actually available.
+      
+      Call Stack (most recent call first):
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Caffe2/public/LoadHIP.cmake:102 (find_package_and_print_version)
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Caffe2/Caffe2Config.cmake:74 (include)
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Torch/TorchConfig.cmake:62 (find_package)
+        CMakeLists.txt:95 (find_package)
+      This warning is for project developers.  Use -Wno-dev to suppress it.
+      
+      Optional package HIP not found
+      -- The HIP compiler identification is unknown
+      CMake Error at /path/to/venv/lib/python3.14/site-packages/cmake/data/share/cmake-4.3/Modules/CMakeDetermineHIPCompiler.cmake:257 (message):
+        The ROCm root directory:
+      
+         /path/to/venv/lib/python3.14/site-packages/_rocm_sdk_core
+      
+        does not contain the HIP runtime CMake package, expected at one of:
+      
+         /path/to/venv/lib/python3.14/site-packages/_rocm_sdk_core/lib/cmake/hip-lang/hip-lang-config.cmake
+         /path/to/venv/lib/python3.14/site-packages/_rocm_sdk_core/lib64/cmake/hip-lang/hip-lang-config.cmake
+         /path/to/venv/lib/python3.14/site-packages/_rocm_sdk_core/lib/x86_64-linux-gnu/cmake/hip-lang/hip-lang-config.cmake
+      
+      Call Stack (most recent call first):
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Caffe2/public/LoadHIP.cmake:104 (enable_language)
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Caffe2/Caffe2Config.cmake:74 (include)
+        /path/to/venv/lib/python3.14/site-packages/torch/share/cmake/Torch/TorchConfig.cmake:62 (find_package)
+        CMakeLists.txt:95 (find_package)
+      
+      
+      -- Configuring incomplete, errors occurred!
+      Traceback (most recent call last):
+        File "/path/to/venv/lib/python3.14/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+          ~~~~^^
+        File "/path/to/venv/lib/python3.14/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 303, in build_editable
+          return hook(wheel_directory, config_settings, metadata_directory)
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/build_meta.py", line 472, in build_editable
+          return self._build_with_temp_dir(
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~^
+              cmd, ".whl", wheel_directory, config_settings
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          )
+          ^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/build_meta.py", line 408, in _build_with_temp_dir
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 1160, in <module>
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/__init__.py", line 117, in setup
+          return distutils.core.setup(**attrs)  # type: ignore[return-value]
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/_distutils/core.py", line 186, in setup
+          return run_commands(dist)
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/_distutils/core.py", line 202, in run_commands
+          dist.run_commands()
+          ~~~~~~~~~~~~~~~~~^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/_distutils/dist.py", line 1002, in run_commands
+          self.run_command(cmd)
+          ~~~~~~~~~~~~~~~~^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/dist.py", line 1107, in run_command
+          super().run_command(command)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/_distutils/dist.py", line 1021, in run_command
+          cmd_obj.run()
+          ~~~~~~~~~~~^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/command/editable_wheel.py", line 140, in run
+          self._create_wheel_file(bdist_wheel)
+          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/command/editable_wheel.py", line 350, in _create_wheel_file
+          files, mapping = self._run_build_commands(dist_name, unpacked, lib, tmp)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/command/editable_wheel.py", line 273, in _run_build_commands
+          self._run_build_subcommands()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/command/editable_wheel.py", line 300, in _run_build_subcommands
+          self.run_command(name)
+          ~~~~~~~~~~~~~~~~^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/_distutils/cmd.py", line 357, in run_command
+          self.distribution.run_command(command)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/dist.py", line 1107, in run_command
+          super().run_command(command)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/_distutils/dist.py", line 1021, in run_command
+          cmd_obj.run()
+          ~~~~~~~~~~~^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools_rust/setuptools_ext.py", line 177, in run
+          super().run()
+          ~~~~~~~~~~~^^
+        File "<string>", line 361, in run
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/command/build_ext.py", line 97, in run
+          _build_ext.run(self)
+          ~~~~~~~~~~~~~~^^^^^^
+        File "/path/to/venv/lib/python3.14/site-packages/setuptools/_distutils/command/build_ext.py", line 368, in run
+          self.build_extensions()
+          ~~~~~~~~~~~~~~~~~~~~~^^
+        File "<string>", line 318, in build_extensions
+        File "<string>", line 295, in configure
+        File "/usr/lib/python3.14/subprocess.py", line 420, in check_call
+          raise CalledProcessError(retcode, cmd)
+      subprocess.CalledProcessError: Command '['cmake', '/path/to/vllm-src', '-G', 'Ninja', '-DCMAKE_BUILD_TYPE=RelWithDebInfo', '-DVLLM_TARGET_DEVICE=rocm', '-DCMAKE_C_COMPILER_LAUNCHER=ccache', '-DCMAKE_CXX_COMPILER_LAUNCHER=ccache', '-DCMAKE_CUDA_COMPILER_LAUNCHER=ccache', '-DCMAKE_HIP_COMPILER_LAUNCHER=ccache', '-DVLLM_PYTHON_EXECUTABLE=/path/to/venv/bin/python', '-DVLLM_PYTHON_PATH=/usr/lib/python314.zip:/usr/lib/python3.14:/usr/lib/python3.14/lib-dynload:/path/to/venv/lib/python3.14/site-packages:/path/to/venv/lib/python3.14/site-packages/setuptools/_vendor', '-DFETCHCONTENT_BASE_DIR=/path/to/vllm-src/.deps', '-DCMAKE_JOB_POOL_COMPILE:STRING=compile', '-DCMAKE_JOB_POOLS:STRING=compile=16', '-DROCM_PATH=/path/to/venv']' returned non-zero exit status 1.
+      An error occurred when building editable wheel for vllm.
+      See debugging tips in: https://setuptools.pypa.io/en/latest/userguide/development_mode.html#debugging-tips
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building editable for vllm
+Failed to build vllm
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> vllm

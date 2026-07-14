@@ -1,0 +1,45 @@
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     )
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)   File "/path/to/vllm-src/vllm/tracing/otel.py", line 178, in sync_wrapper
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     return func(*args, **kwargs)
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)   File "/path/to/vllm-src/vllm/v1/engine/core_client.py", line 131, in make_async_mp_client
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     return AsyncMPClient(*client_args)
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)   File "/path/to/vllm-src/vllm/tracing/otel.py", line 178, in sync_wrapper
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     return func(*args, **kwargs)
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)   File "/path/to/vllm-src/vllm/v1/engine/core_client.py", line 948, in __init__
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     super().__init__(
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ~~~~~~~~~~~~~~~~^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         asyncio_mode=True,
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         ^^^^^^^^^^^^^^^^^^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ...<3 lines>...
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         client_addresses=client_addresses,
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     )
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)   File "/path/to/vllm-src/vllm/v1/engine/core_client.py", line 570, in __init__
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     with launch_core_engines(
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)          ~~~~~~~~~~~~~~~~~~~^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         vllm_config, executor_class, log_stats, addresses
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ) as (engine_manager, coordinator, addresses, tensor_queue):
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)   File "/usr/lib/python3.14/contextlib.py", line 148, in __exit__
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     next(self.gen)
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ~~~~^^^^^^^^^^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)   File "/path/to/vllm-src/vllm/v1/engine/utils.py", line 1190, in launch_core_engines
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     wait_for_engine_startup(
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ~~~~~~~~~~~~~~~~~~~~~~~^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         handshake_socket,
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         ^^^^^^^^^^^^^^^^^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ...<6 lines>...
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         coordinator.proc if coordinator else None,
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     )
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ^
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)   File "/path/to/vllm-src/vllm/v1/engine/utils.py", line 1249, in wait_for_engine_startup
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     raise RuntimeError(
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     ...<3 lines>...
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911)     )
+Jul 03 01:05:38 your-host vllm-serve[1724911]: (APIServer pid=1724911) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+Jul 03 01:05:40 your-host systemd[1]: vllm-strix.service: Deactivated successfully.
+Jul 03 01:05:40 your-host systemd[1]: vllm-strix.service: Consumed 24.191s CPU time over 15.153s wall clock time, 2.9G memory peak.

@@ -1,0 +1,17 @@
+[Unit]
+Description=vLLM ROCm inference server (gfx1151 / Strix Halo)
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/vllm-openai/env
+# Adjust the path below to point to this repo on your machine.
+ExecStart=/path/to/this-repo/scripts/vllm-serve.sh
+Restart=on-failure
+RestartSec=10
+
+# Keep the server resilient against the OOM killer during model loads
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target
